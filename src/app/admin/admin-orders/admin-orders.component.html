@@ -1,0 +1,31 @@
+<section class="panel">
+  <p class="eyebrow">Tracking</p>
+  <h2>Orders</h2>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Order ID</th><th>Order Date</th><th>Arrival</th><th>Address</th><th>Status</th><th>Items</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td>{{ order.orderId }}</td>
+          <td>{{ order.orderDate | date:'medium' }}</td>
+          <td>{{ order.arrivingDate | date:'mediumDate' }}</td>
+          <td>{{ order.shippingAddress }}</td>
+          <td>
+            <select [(ngModel)]="order.status">
+              <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+            </select>
+          </td>
+          <td>
+            <div class="item-list">
+              <span *ngFor="let item of order.items">{{ item.productName || 'Product' }} x {{ item.quantity }}</span>
+            </div>
+          </td>
+          <td><button type="button" (click)="update(order)">Update</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,7 @@
+.panel { background:#fff; border:1px solid #e7dfdf; border-radius:16px; padding:20px; }
+.eyebrow { margin:0 0 6px; color:#6A7E3F; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; }
+h2 { margin:0 0 18px; color:#4C5C2D; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th, td { padding:12px; border-bottom:1px solid #eee6e6; text-align:left; }
+.error { color:#D96868; }

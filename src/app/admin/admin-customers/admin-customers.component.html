@@ -1,0 +1,21 @@
+<section class="panel">
+  <p class="eyebrow">Accounts</p>
+  <h2>Customers</h2>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Customer ID</th><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Address</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let customer of customers">
+          <td>{{ customer.customerId }}</td>
+          <td>{{ customer.name }}</td>
+          <td>{{ customer.email }}</td>
+          <td>{{ customer.phone }}</td>
+          <td>{{ customer.city }}, {{ customer.state }}</td>
+          <td>{{ customer.address1 }} {{ customer.address2 }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

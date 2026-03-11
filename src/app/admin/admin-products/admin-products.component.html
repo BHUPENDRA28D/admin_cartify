@@ -1,0 +1,71 @@
+<section class="page">
+  <div class="panel">
+    <p class="eyebrow">Catalog</p>
+    <h2>Products</h2>
+
+    <form class="filter-row" [formGroup]="filterForm" (ngSubmit)="applyFilter()">
+      <input type="text" formControlName="category" placeholder="Category" />
+      <select formControlName="status">
+        <option value="">All Status</option>
+        <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+      </select>
+      <button type="submit" [disabled]="loading">Apply</button>
+    </form>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+    <div class="table-wrap" *ngIf="!loading">
+      <table>
+        <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Qty</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let product of products">
+            <td>{{ product.name }}</td>
+            <td>{{ product.category }}</td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.quantity }}</td>
+            <td>{{ product.status }}</td>
+            <td class="actions">
+              <button type="button" class="alt" (click)="editProduct(product)">Edit</button>
+              <button type="button" class="alt danger" (click)="remove(product)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p *ngIf="loading">Loading products...</p>
+  </div>
+
+  <div class="panel">
+    <p class="eyebrow">Form</p>
+    <h2>{{ editing ? 'Update Product' : 'Add Product' }}</h2>
+
+    <form class="form-grid" [formGroup]="productForm" (ngSubmit)="save()">
+      <input type="text" formControlName="name" placeholder="Product Name" />
+      <small class="error" *ngIf="productForm.controls.name.touched && productForm.controls.name.invalid">Name is required and must be within 50 characters.</small>
+
+      <input type="text" formControlName="imageUrl" placeholder="Image URL" />
+
+      <input type="number" formControlName="price" placeholder="Price" />
+      <small class="error" *ngIf="productForm.controls.price.touched && productForm.controls.price.invalid">Enter a valid positive price with up to 2 decimals.</small>
+
+      <input type="text" formControlName="category" placeholder="Category" />
+      <small class="error" *ngIf="productForm.controls.category.touched && productForm.controls.category.invalid">Category is required.</small>
+
+      <textarea formControlName="description" placeholder="Description"></textarea>
+      <small class="error" *ngIf="productForm.controls.description.touched && productForm.controls.description.invalid">Description is required and must be within 200 characters.</small>
+
+      <input type="number" formControlName="quantity" placeholder="Quantity" />
+      <small class="error" *ngIf="productForm.controls.quantity.touched && productForm.controls.quantity.invalid">Quantity must be zero or more.</small>
+
+      <select formControlName="status">
+        <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+      </select>
+      <div class="actions">
+        <button type="submit" [disabled]="saving">{{ saving ? 'Saving...' : (editing ? 'Update' : 'Add') }}</button>
+        <button type="button" class="alt" (click)="resetForm()">Reset</button>
+      </div>
+    </form>
+  </div>
+</section>

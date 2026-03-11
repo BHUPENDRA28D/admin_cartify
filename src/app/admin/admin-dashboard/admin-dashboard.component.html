@@ -1,0 +1,51 @@
+<section class="dashboard-stack">
+  <div class="panel">
+    <p class="eyebrow">Overview</p>
+    <h2>Admin Home</h2>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="grid" *ngIf="!loading">
+      <div class="card"><span>Products</span><strong>{{ summary.products }}</strong></div>
+      <div class="card"><span>Orders</span><strong>{{ summary.orders }}</strong></div>
+      <div class="card"><span>Customers</span><strong>{{ summary.customers }}</strong></div>
+      <div class="card"><span>Feedback</span><strong>{{ summary.feedback }}</strong></div>
+    </div>
+
+    <p *ngIf="loading">Loading dashboard...</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-top">
+      <div>
+        <p class="eyebrow">Catalog</p>
+        <h2>All Products</h2>
+      </div>
+      <div class="filter-row">
+        <input type="text" [(ngModel)]="categoryFilter" placeholder="Filter by category" />
+        <select [(ngModel)]="statusFilter">
+          <option value="">All Status</option>
+          <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+        </select>
+        <button type="button" (click)="applyFilter()">Apply</button>
+        <button type="button" class="alt" (click)="resetFilter()">Reset</button>
+      </div>
+    </div>
+
+    <div class="table-wrap" *ngIf="!loadingProducts">
+      <table>
+        <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Quantity</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let product of products">
+            <td>{{ product.name }}</td>
+            <td>{{ product.category }}</td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.quantity }}</td>
+            <td>{{ product.status }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p *ngIf="loadingProducts">Loading products...</p>
+  </div>
+</section>

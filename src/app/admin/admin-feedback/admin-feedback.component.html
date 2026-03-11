@@ -1,0 +1,37 @@
+<section class="panel">
+  <p class="eyebrow">Reviews</p>
+  <h2>Feedback</h2>
+
+  <div class="search-row">
+    <input type="text" [(ngModel)]="selectedOrderId" placeholder="Search by Order ID" />
+    <button type="button" (click)="search()" [disabled]="loading">Search</button>
+    <button type="button" class="alt" (click)="loadAll()" [disabled]="loading">Reset</button>
+  </div>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="single-card" *ngIf="singleFeedback">
+    <p><strong>Order ID:</strong> {{ singleFeedback.orderId }}</p>
+    <p><strong>Customer ID:</strong> {{ singleFeedback.customerId }}</p>
+    <p><strong>Rating:</strong> {{ singleFeedback.rating }}</p>
+    <p><strong>Description:</strong> {{ singleFeedback.description }}</p>
+    <p><strong>Created At:</strong> {{ singleFeedback.createdAt | date:'medium' }}</p>
+  </div>
+
+  <div class="table-wrap" *ngIf="!singleFeedback && !loading">
+    <table>
+      <thead><tr><th>Order ID</th><th>Customer ID</th><th>Rating</th><th>Description</th><th>Created At</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let item of feedbackList">
+          <td>{{ item.orderId }}</td>
+          <td>{{ item.customerId }}</td>
+          <td>{{ item.rating }}</td>
+          <td>{{ item.description }}</td>
+          <td>{{ item.createdAt | date:'medium' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p *ngIf="loading">Loading feedback...</p>
+</section>

@@ -1,0 +1,30 @@
+<div class="shell-page">
+  <header class="navbar">
+    <div class="brand-block">
+      <p class="eyebrow">Cartify</p>
+      <h1>Admin</h1>
+    </div>
+
+    <nav class="nav-links">
+      <a routerLink="/admin/dashboard" routerLinkActive="active">Home</a>
+      <a routerLink="/admin/products" routerLinkActive="active">Products</a>
+      <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+      <a routerLink="/admin/customers" routerLinkActive="active">Customers</a>
+      <a routerLink="/admin/feedback" routerLinkActive="active">Feedback</a>
+    </nav>
+
+    <div class="toolbar">
+      <span class="admin-name">{{ adminName }}</span>
+      <button type="button" class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="footer">
+    <span>Cartify Admin Panel</span>
+    <span>Professional testing workspace</span>
+  </footer>
+</div>
